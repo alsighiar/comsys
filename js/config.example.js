@@ -1,8 +1,8 @@
 // Default system configuration (safe fallback when js/config.js is absent).
 export const DEFAULT_ADMIN = Object.freeze({
-  username: 'Dr .Tamer El Shekh',
-  name: 'د. تامر الشيخ',
-  password: '01002878190'
+  username: 'admin',
+  name: 'مدير النظام',
+  password: 'ChangeMe123!'
 });
 
 export const APP_SECURITY = Object.freeze({

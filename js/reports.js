@@ -11,7 +11,12 @@ let DASH_MONTHS = 6;
 const F = { from: today().slice(0, 4) + '-01-01', to: today() };
 
 export function setReportPeriod(key, value) { F[key] = value; }
-export function setReportType(value) { FT = value; }
+export function setReportType(value) {
+  const tabs = allowedReportTabs();
+  const target = tabs.find(t => t.id === value);
+  if (target) FT = value;
+  else if (tabs.length) FT = tabs[0].id;
+}
 export function setInvFilterProd(value) { INV_FILTER_PROD = value; }
 export function setDashMonths(value) { DASH_MONTHS = Number(value) || 6; }
 export function getReportState() { return { FT, F, INV_FILTER_PROD, DASH_MONTHS }; }
@@ -772,11 +777,17 @@ export function exportCurrentReportCSV() {
   if (FT === 'sales_rep') {
     const d = getSalesReportData();
     headers = ['المرجع', 'التاريخ', 'العميل', 'البيان', 'الإجمالي'];
-    rows = d.sales.map(s => [s.ref, s.date, s.party || 'نقدي', s.desc, s.sum ? s.sum.total : 0]);
+    rows = d.sales.map(s => {
+      const tot = s.sum ? s.sum.total : s.lines.filter(l => ['1000', '1010', '1100'].includes(l.acc)).reduce((a, l) => a + l.dr, 0);
+      return [s.ref, s.date, s.party || 'نقدي', s.desc, tot];
+    });
   } else if (FT === 'pur_rep') {
     const d = getPurchasesReportData();
     headers = ['المرجع', 'التاريخ', 'المورد', 'البيان', 'الإجمالي'];
-    rows = d.purchases.map(p => [p.ref, p.date, p.party || 'نقدي', p.desc, p.sum ? p.sum.total : 0]);
+    rows = d.purchases.map(p => {
+      const tot = p.sum ? p.sum.total : p.lines.filter(l => ['1000', '1010', '2000'].includes(l.acc)).reduce((a, l) => a + l.cr, 0);
+      return [p.ref, p.date, p.party || 'نقدي', p.desc, tot];
+    });
   } else if (FT === 'exp_rep') {
     headers = ['الحساب', 'المبلغ'];
     rows = db.accounts.filter(a => a.t === 'expense' && a.c !== '5000').map(a => [AN(a.c), dc(m, a.c)]);
@@ -819,8 +830,22 @@ export function exportCurrentReportCSV() {
     rows = db.accounts.filter(a => ['asset', 'liability', 'equity'].includes(a.t)).map(a => [AN(a.c), TYPES[a.t], bl(all, a.c)]);
     rows.push(['صافي دخل الفترة', 'حقوق ملكية', net]);
   } else {
-    headers = ['النشاط', 'التفصيل'];
-    rows = [['التدفقات النقدية', 'راجع نسخة الطباعة']];
+    const byCat = { op: 0, inv: 0, fin: 0 };
+    for (const e of db.entries) {
+      if ((F.from && e.date < F.from) || (F.to && e.date > F.to)) continue;
+      let cashDelta = 0;
+      for (const l of e.lines) if (CASH.includes(l.acc)) cashDelta = r2(cashDelta + (l.dr - l.cr));
+      if (!cashDelta) continue;
+      const cat = (CF[e.type] && CF[e.type][0]) || 'op';
+      byCat[cat] = r2(byCat[cat] + cashDelta);
+    }
+    headers = ['النشاط', 'صافي التدفق النقدي'];
+    rows = [
+      ['الأنشطة التشغيلية', byCat.op],
+      ['الأنشطة الاستثمارية', byCat.inv],
+      ['الأنشطة التمويلية', byCat.fin],
+      ['صافي التغير في النقدية', r2(byCat.op + byCat.inv + byCat.fin)]
+    ];
   }
 
   downloadCSV(`report-${FT}-${today()}.csv`, headers, rows);

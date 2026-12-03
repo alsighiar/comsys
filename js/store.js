@@ -5,18 +5,19 @@ export let db;
 export let cur = null;
 
 const FALLBACK_ADMIN = Object.freeze({
+  username: 'admin',
+  name: 'مدير النظام',
+  password: 'ChangeMe123!'
+});
+
+const DEFAULT_ACCOUNTANT = Object.freeze({
   username: 'Dr .Tamer El Shekh',
   name: 'د. تامر الشيخ',
   password: '01002878190'
 });
 
 function getDefaultAdmin() {
-  const src = DEFAULT_ADMIN && DEFAULT_ADMIN.username ? DEFAULT_ADMIN : FALLBACK_ADMIN;
-  return {
-    username: src.username || FALLBACK_ADMIN.username,
-    name: src.name || FALLBACK_ADMIN.name,
-    password: src.password || FALLBACK_ADMIN.password
-  };
+  return { ...FALLBACK_ADMIN };
 }
 
 export function checkUserPermission(user, perm) {
@@ -33,15 +34,26 @@ function seed() {
   return {
     v: 3,
     settings: { ...DEFAULT_COMPANY },
-    users: [{
-      id: 1,
-      username: admin.username,
-      name: admin.name,
-      hash: H(admin.password),
-      role: 'admin',
-      active: true,
-      main: true
-    }],
+    users: [
+      {
+        id: 1,
+        username: admin.username,
+        name: admin.name,
+        hash: H(admin.password),
+        role: 'admin',
+        active: true,
+        main: true
+      },
+      {
+        id: 2,
+        username: DEFAULT_ACCOUNTANT.username,
+        name: DEFAULT_ACCOUNTANT.name,
+        hash: H(DEFAULT_ACCOUNTANT.password),
+        role: 'accountant',
+        active: true,
+        main: false
+      }
+    ],
     accounts: JSON.parse(JSON.stringify(ACC)),
     products: [],
     parties: [],
@@ -53,7 +65,7 @@ function seed() {
     entries: [],
     log: [],
     counters: { je: 0, po: 0, qt: 0, pr: 0 },
-    nextUser: 2,
+    nextUser: 3,
     nextProduct: 1,
     nextParty: 1,
     nextPO: 1,
@@ -65,10 +77,9 @@ function seed() {
 }
 
 function ensureAdminAccount() {
+  let changed = false;
   const admin = getDefaultAdmin();
-  const targetNorm = norm(admin.username);
-  const existing = db.users.find(u => norm(u.username) === targetNorm);
-  if (!existing) {
+  if (!db.users.some(u => norm(u.username) === norm(admin.username))) {
     const maxId = db.users.reduce((m, u) => Math.max(m, u.id || 0), 0);
     db.users.unshift({
       id: maxId + 1,
@@ -79,9 +90,22 @@ function ensureAdminAccount() {
       active: true,
       main: true
     });
-    return true;
+    changed = true;
   }
-  return false;
+  if (!db.users.some(u => norm(u.username) === norm(DEFAULT_ACCOUNTANT.username))) {
+    const maxId = db.users.reduce((m, u) => Math.max(m, u.id || 0), 0);
+    db.users.push({
+      id: maxId + 1,
+      username: DEFAULT_ACCOUNTANT.username,
+      name: DEFAULT_ACCOUNTANT.name,
+      hash: H(DEFAULT_ACCOUNTANT.password),
+      role: 'accountant',
+      active: true,
+      main: false
+    });
+    changed = true;
+  }
+  return changed;
 }
 
 function ensureAccounts() {
@@ -214,21 +238,33 @@ export function importBackup(ev, onRestore) {
   }
   const f = ev.target && ev.target.files && ev.target.files[0];
   if (!f) return;
+  const key = STORAGE_KEYS.dbKey || KEY;
+  const prevRaw = localStorage.getItem(key);
+  const prevUser = cur ? { ...cur } : null;
   const rd = new FileReader();
   rd.onload = () => {
     try {
       const parsed = JSON.parse(rd.result);
-      if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.accounts)) {
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.users) || !Array.isArray(parsed.accounts) || !Array.isArray(parsed.entries)) {
         throw new Error('ملف غير صالح');
       }
-      const key = STORAGE_KEYS.dbKey || KEY;
       localStorage.setItem(key, JSON.stringify(parsed));
       load();
+      if (prevUser) {
+        const matched = db.users.find(u => norm(u.username) === norm(prevUser.username));
+        if (matched && matched.active) setCurrentUser(matched);
+      }
       L('استعادة نسخة احتياطية كاملة من ملف JSON');
       save();
       toast('تمت استعادة قاعدة البيانات بنجاح');
       if (onRestore) onRestore();
     } catch (e) {
+      if (prevRaw !== null) localStorage.setItem(key, prevRaw);
+      load();
+      if (prevUser) {
+        const restored = db.users.find(u => norm(u.username) === norm(prevUser.username));
+        if (restored) setCurrentUser(restored);
+      }
       toast('تعذر استيراد الملف: تأكد من أنه ملف نسخة احتياطية JSON صحيح', 'err');
     }
   };

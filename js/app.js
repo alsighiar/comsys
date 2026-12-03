@@ -43,19 +43,26 @@ function navItems() {
   return all.filter(x => canRoute(x.r));
 }
 
-function go(nextRoute) {
-  if (!cur) return;
+export function go(nextRoute) {
+  if (!cur) return false;
   if (!canRoute(nextRoute)) {
     L('محاولة وصول غير مصرح به للمسار: ' + nextRoute);
     toast('ليس لديك صلاحية للوصول إلى هذه الشاشة', 'err');
     const allowed = navItems();
     if (allowed.length) route = allowed[0].r;
+    if (window.location && window.location.hash !== '#' + route) {
+      try { history.replaceState(null, '', '#' + route); } catch (e) {}
+    }
     render(true);
-    return;
+    return false;
   }
   route = nextRoute;
+  if (window.location && window.location.hash !== '#' + route) {
+    try { history.replaceState(null, '', '#' + route); } catch (e) {}
+  }
   setDrawerOpen(false);
   render(true);
+  return true;
 }
 
 function setDrawerOpen(open, returnFocus = false) {
@@ -210,7 +217,13 @@ function onClick(event) {
       'print-voucher': () => printDoc(true)
     };
     const handler = actions[act];
-    if (handler) handler();
+    if (handler) {
+      try {
+        handler();
+      } catch (err) {
+        toast(err && err.message ? err.message : 'تعذر تنفيذ الإجراء المطلوب', 'err');
+      }
+    }
   }
   if (event.target === $('#mbg')) closeModal();
   const side = $('#side');
@@ -253,13 +266,30 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', () => {
   if (window.innerWidth > 850 && $('#side').classList.contains('open')) setDrawerOpen(false);
 });
+window.addEventListener('hashchange', () => {
+  if (!cur) return;
+  const target = (window.location.hash || '').replace(/^#/, '');
+  if (target && target !== route) go(target);
+});
 document.addEventListener('input', event => {
   if (event.target.matches('[data-action="search-journal"]')) {
+    const pos = event.target.selectionStart;
     setSearch(event.target.value);
     render();
+    const el = $('[data-action="search-journal"]');
+    if (el) {
+      el.focus();
+      if (typeof pos === 'number' && el.setSelectionRange) el.setSelectionRange(pos, pos);
+    }
   } else if (event.target.matches('[data-action="search-inv"]')) {
+    const pos = event.target.selectionStart;
     setInvSearch(event.target.value);
     render();
+    const el = $('[data-action="search-inv"]');
+    if (el) {
+      el.focus();
+      if (typeof pos === 'number' && el.setSelectionRange) el.setSelectionRange(pos, pos);
+    }
   }
 });
 ['click', 'keydown', 'mousemove', 'scroll'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));

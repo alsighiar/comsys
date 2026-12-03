@@ -6,7 +6,7 @@ import {
   buildSaleLines, buildPurchaseLines, buildSaleReturnLines, buildPurchaseReturnLines
 } from './accounting.js';
 import {
-  getProduct, upsertProduct, adjustStock, listParties, upsertParty
+  getProduct, upsertProduct, adjustStock, listParties, upsertParty, ensurePartyRecord
 } from './inventory.js';
 import {
   createQuote, cancelQuote, executeSale, executeSaleReturn,
@@ -37,8 +37,8 @@ export function registerOpsCallbacks({ render, showVoucher, showPartyStmt, showQ
   onShowPO = showPO;
 }
 
-export function setSalesTab(t) { SALES_TAB = t; }
-export function setPurTab(t) { PUR_TAB = t; }
+export function setSalesTab(t) { SALES_TAB = t; PREFILL_DOC = null; }
+export function setPurTab(t) { PUR_TAB = t; PREFILL_DOC = null; }
 export function setInvTab(t) { INV_TAB = t; }
 export function setFinTab(t) { FIN_TAB = t; if (t !== 'other') FIN_EVENT = null; }
 export function setFinEvent(k) { FIN_EVENT = k; }
@@ -762,7 +762,7 @@ export function saveProductForm(ev) {
 export function saveProductModal(ev) {
   ev.preventDefault();
   try {
-    upsertProduct({
+    const newProd = upsertProduct({
       name: $('#qm_name').value,
       colorCode: $('#qm_color').value,
       unit: $('#qm_unit').value,
@@ -774,7 +774,30 @@ export function saveProductModal(ev) {
     });
     closeModal();
     toast('تمت إضافة الصنف بنجاح');
-    onReqRender();
+    const tbl = $('#doctbl');
+    if (tbl) {
+      const showCost = tbl.dataset.showCost === '1';
+      let assigned = false;
+      tbl.querySelectorAll('tbody tr').forEach(tr => {
+        const sel = tr.querySelector('.iprod');
+        if (!sel) return;
+        const prevVal = sel.value;
+        const targetId = (!prevVal && !assigned) ? String(newProd.id) : prevVal;
+        if (!prevVal && !assigned) assigned = true;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = productSelectHTML(targetId, showCost);
+        const freshSel = tmp.querySelector('select');
+        sel.innerHTML = freshSel.innerHTML;
+        sel.value = targetId;
+        if (targetId === String(newProd.id)) {
+          tr.querySelector('.iunit').textContent = newProd.unit || '—';
+          tr.querySelector('.iprc').value = showCost ? (newProd.costPrice || 0) : (newProd.sellPrice || 0);
+        }
+      });
+      calcDocRows();
+    } else {
+      onReqRender();
+    }
   } catch (err) {
     toast(err.message, 'err');
   }
@@ -959,6 +982,8 @@ export function submitSimpleEntryForm(ev) {
     const party = ($('#sf_party')?.value || '').trim();
     if (!desc) throw new Error('يرجى إدخال البيان');
     const lines = buildSimpleEntryLines(kind);
+    if (party && kind === 'collect') ensurePartyRecord('customer', party);
+    if (party && kind === 'pay_supplier') ensurePartyRecord('supplier', party);
     const e = postEntry(kind, { date, desc, party, lines });
     toast('تم ترحيل السند رقم ' + e.ref);
     FIN_EVENT = null;

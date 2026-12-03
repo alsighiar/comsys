@@ -74,7 +74,7 @@ export const ROLES = {
       'inventory_view', 'inventory_manage', 'add_other', 'payroll', 'manual',
       'journal', 'ledger', 'accounts', 'reverse',
       'reports', 'reports_sales', 'reports_purchases', 'reports_inventory', 'reports_cash', 'reports_financial',
-      'log', 'backup'
+      'log'
     ],
     d: 'إدارة العمليات المالية والمحاسبية، اعتماد أوامر الشراء، المرتبات، دفتر اليومية والأستاذ العام، عكس القيود، وكافة التقارير.'
   },
