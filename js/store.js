@@ -1,18 +1,17 @@
 import {KEY,ACC} from './constants.js';
-import {APP_CONFIG} from './config.js';
-import {H,today,toast} from './utils.js';
+import {DEFAULT_ADMIN,DEFAULT_COMPANY,STORAGE_KEYS,H,today,toast} from './utils.js';
 
 export let db,cur=null;
 
 function seed(){
  return{
   v:2,
-  settings:{store:'شركة دهانات',vat:14,cur:'جنيه مصري',costPct:0},
+  settings:{...DEFAULT_COMPANY},
   users:[{
    id:1,
-   username:APP_CONFIG.defaultAdmin.username,
-   name:APP_CONFIG.defaultAdmin.name,
-   hash:H(APP_CONFIG.defaultAdmin.password),
+   username:DEFAULT_ADMIN.username,
+   name:DEFAULT_ADMIN.name,
+   hash:H(DEFAULT_ADMIN.password),
    role:'admin',
    active:true,
    main:true
@@ -26,12 +25,12 @@ function seed(){
 }
 
 export function load(){
- try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
+ try{db=JSON.parse(localStorage.getItem(STORAGE_KEYS.dbKey||KEY))}catch(e){db=null}
  if(!db||!db.users||!Array.isArray(db.users)||db.users.length===0){
   db=seed();
   save();
  }
- db.settings=Object.assign({store:'شركة دهانات',vat:14,cur:'جنيه مصري',costPct:0},db.settings||{});
+ db.settings=Object.assign({},DEFAULT_COMPANY,db.settings||{});
  db.accounts=Array.isArray(db.accounts)&&db.accounts.length?db.accounts:JSON.parse(JSON.stringify(ACC));
  db.entries=Array.isArray(db.entries)?db.entries:[];
  db.log=Array.isArray(db.log)?db.log:[];
@@ -40,7 +39,7 @@ export function load(){
 }
 
 export function save(){
- try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('تعذر حفظ البيانات في المتصفح','err')}
+ try{localStorage.setItem(STORAGE_KEYS.dbKey||KEY,JSON.stringify(db))}catch(e){toast('تعذر حفظ البيانات في المتصفح','err')}
 }
 
 export function L(a){

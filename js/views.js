@@ -2,7 +2,7 @@ import {CASH,CF,EV,GROUPS,ROLES,TYPES} from './constants.js';
 import {db,cur,L,save} from './store.js';
 import {can} from './auth.js';
 import {sumsPred,sumsRange,dc,cd,bl,netInc,partyBal,postEntry,negCheck,AN} from './accounting.js';
-import {$,esc,r2,money,fm,num,today,fd,toast,openModal,closeModal,printDoc} from './utils.js';
+import {$,esc,r2,money,fm,num,H,today,fd,toast,openModal,closeModal,printDoc} from './utils.js';
 
 let NEWT=null,Q='',LA='1000',FT='is';
 const F={from:today().slice(0,4)+'-01-01',to:today()};
