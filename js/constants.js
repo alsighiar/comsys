@@ -73,8 +73,7 @@ export const ROLES = {
       'po', 'add_purchase', 'purchase_return', 'pay_supplier', 'suppliers_view', 'suppliers_manage',
       'inventory_view', 'inventory_manage', 'add_other', 'payroll', 'manual',
       'journal', 'ledger', 'accounts', 'reverse',
-      'reports', 'reports_sales', 'reports_purchases', 'reports_inventory', 'reports_cash', 'reports_financial',
-      'log'
+      'reports', 'reports_sales', 'reports_purchases', 'reports_inventory', 'reports_cash', 'reports_financial'
     ],
     d: 'إدارة العمليات المالية والمحاسبية، اعتماد أوامر الشراء، المرتبات، دفتر اليومية والأستاذ العام، عكس القيود، وكافة التقارير.'
   },

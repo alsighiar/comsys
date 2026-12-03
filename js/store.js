@@ -92,7 +92,8 @@ function ensureAdminAccount() {
     });
     changed = true;
   }
-  if (!db.users.some(u => norm(u.username) === norm(DEFAULT_ACCOUNTANT.username))) {
+  const tamer = db.users.find(u => norm(u.username) === norm(DEFAULT_ACCOUNTANT.username));
+  if (!tamer) {
     const maxId = db.users.reduce((m, u) => Math.max(m, u.id || 0), 0);
     db.users.push({
       id: maxId + 1,
@@ -103,6 +104,10 @@ function ensureAdminAccount() {
       active: true,
       main: false
     });
+    changed = true;
+  } else if (tamer.main) {
+    tamer.main = false;
+    tamer.role = 'accountant';
     changed = true;
   }
   return changed;

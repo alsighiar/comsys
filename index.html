@@ -54,7 +54,11 @@
 
 <div id="app" hidden>
  <nav class="side" id="side" aria-label="التنقل الرئيسي">
-  <div class="brand"><span class="brand-mark"><i class="fa-solid fa-fill-drip" aria-hidden="true"></i></span><span id="sname"></span></div>
+  <div class="brand">
+   <span class="brand-mark"><i class="fa-solid fa-fill-drip" aria-hidden="true"></i></span>
+   <span id="sname" class="brand-title"></span>
+   <button class="side-close" type="button" data-action="close-menu" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </div>
   <div id="nav"></div>
  </nav>
  <button class="drawer-backdrop" id="drawer-backdrop" type="button" data-action="close-menu" aria-label="إغلاق القائمة" hidden></button>

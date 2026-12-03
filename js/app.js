@@ -25,22 +25,44 @@ import {
 
 let route = 'dash';
 
+const NAV_SECTIONS = [
+  {
+    title: 'الرئيسية والعمليات التجارية',
+    items: [
+      { r: 'dash', i: 'fa-solid fa-chart-pie', t: 'لوحة التحكم' },
+      { r: 'sales', i: 'fa-solid fa-cart-shopping', t: 'المبيعات والعملاء' },
+      { r: 'purchases', i: 'fa-solid fa-truck-ramp-box', t: 'المشتريات والموردون' },
+      { r: 'inventory', i: 'fa-solid fa-boxes-stacked', t: 'المخازن والدهانات' },
+      { r: 'finance', i: 'fa-solid fa-wallet', t: 'المصروفات والمرتبات' }
+    ]
+  },
+  {
+    title: 'المحاسبة والتقارير',
+    items: [
+      { r: 'journal', i: 'fa-solid fa-book-journal-whills', t: 'دفتر اليومية' },
+      { r: 'ledger', i: 'fa-solid fa-book-open', t: 'الأستاذ العام' },
+      { r: 'reports', i: 'fa-solid fa-chart-column', t: 'التقارير والتحليلات' },
+      { r: 'accounts', i: 'fa-solid fa-scale-balanced', t: 'دليل الحسابات' }
+    ]
+  },
+  {
+    title: 'الإدارة والرقابة والنظام',
+    items: [
+      { r: 'users', i: 'fa-solid fa-users-gear', t: 'المستخدمون والصلاحيات' },
+      { r: 'log', i: 'fa-solid fa-shield-halved', t: 'سجل الرقابة' },
+      { r: 'settings', i: 'fa-solid fa-gear', t: 'الإعدادات والنسخ الاحتياطي' }
+    ]
+  }
+];
+
+function visibleSections() {
+  return NAV_SECTIONS
+    .map(sec => ({ title: sec.title, items: sec.items.filter(x => canRoute(x.r)) }))
+    .filter(sec => sec.items.length > 0);
+}
+
 function navItems() {
-  const all = [
-    { r: 'dash', i: 'fa-solid fa-chart-pie', t: 'لوحة التحكم' },
-    { r: 'sales', i: 'fa-solid fa-cart-shopping', t: 'المبيعات والعملاء' },
-    { r: 'purchases', i: 'fa-solid fa-truck-ramp-box', t: 'المشتريات والموردون' },
-    { r: 'inventory', i: 'fa-solid fa-boxes-stacked', t: 'المخازن والدهانات' },
-    { r: 'finance', i: 'fa-solid fa-wallet', t: 'المصروفات والمرتبات' },
-    { r: 'journal', i: 'fa-solid fa-book-journal-whills', t: 'دفتر اليومية' },
-    { r: 'ledger', i: 'fa-solid fa-book-open', t: 'الأستاذ العام' },
-    { r: 'reports', i: 'fa-solid fa-chart-column', t: 'التقارير والتحليلات' },
-    { r: 'accounts', i: 'fa-solid fa-scale-balanced', t: 'دليل الحسابات' },
-    { r: 'users', i: 'fa-solid fa-users-gear', t: 'المستخدمون والصلاحيات' },
-    { r: 'log', i: 'fa-solid fa-shield-halved', t: 'سجل الرقابة' },
-    { r: 'settings', i: 'fa-solid fa-gear', t: 'الإعدادات والنسخ الاحتياطي' }
-  ];
-  return all.filter(x => canRoute(x.r));
+  return visibleSections().flatMap(sec => sec.items);
 }
 
 export function go(nextRoute) {
@@ -83,11 +105,17 @@ function render(animate = false) {
   const btnBackup = $('#btn-backup');
   if (btnBackup) btnBackup.hidden = !hasPermission('backup');
 
-  const items = navItems();
+  const sections = visibleSections();
+  const items = sections.flatMap(sec => sec.items);
   if (!items.some(x => x.r === route)) {
     route = items[0] ? items[0].r : 'dash';
   }
-  $('#nav').innerHTML = items.map(x => `<a href="#${x.r}" data-route="${x.r}" class="${x.r === route ? 'on' : ''}"><i class="${x.i}" aria-hidden="true"></i><span>${esc(x.t)}</span></a>`).join('');
+  $('#nav').innerHTML = sections.map(sec => `
+    <div class="nav-sec">
+      <div class="nav-sec-title">${esc(sec.title)}</div>
+      ${sec.items.map(x => `<a href="#${x.r}" data-route="${x.r}" class="${x.r === route ? 'on' : ''}"><i class="${x.i}" aria-hidden="true"></i><span>${esc(x.t)}</span></a>`).join('')}
+    </div>
+  `).join('');
   const curItem = items.find(x => x.r === route) || { t: 'النظام المحاسبي' };
   $('#ptitle').textContent = curItem.t;
 
@@ -264,7 +292,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && $('#side').classList.contains('open')) setDrawerOpen(false, true);
 });
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 850 && $('#side').classList.contains('open')) setDrawerOpen(false);
+  if (window.innerWidth > 992 && $('#side').classList.contains('open')) setDrawerOpen(false);
 });
 window.addEventListener('hashchange', () => {
   if (!cur) return;
