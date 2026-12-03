@@ -1,24 +1,39 @@
 /* login */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 18% 18%,rgba(16,185,129,.2),transparent 36%),linear-gradient(135deg,#0b1220,#102d2c 60%,#064e3b);padding:28px}
-#login:before,#login:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.08);transform:rotate(32deg)}
-#login:before{width:680px;height:680px;left:-180px;top:-260px;border-radius:140px;box-shadow:0 0 0 42px rgba(255,255,255,.018),0 0 0 84px rgba(255,255,255,.018)}
-#login:after{width:400px;height:400px;right:-170px;bottom:-180px;border-radius:100px}
-.lbox{position:relative;isolation:isolate;background:#fff;border:1px solid rgba(255,255,255,.55);border-radius:24px;padding:54px 7% 42px;width:100%;max-width:960px;min-height:560px;box-shadow:0 32px 90px rgba(0,0,0,.32);text-align:right;overflow:hidden}
-.lbox:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:43%;background:linear-gradient(155deg,#0f172a,#123d37 75%,#065f46)}
-.lbox:after{content:"إدارة مالية أكثر وضوحاً\A قرارات أسرع. رقابة أدق.\A\A منصة محاسبية متكاملة لمبيعات الدهانات والمخزون والمشتريات.";white-space:pre-line;position:absolute;left:4.5%;top:50%;transform:translateY(-50%);width:34%;color:#e2f5ee;font-family:"Cairo",sans-serif;font-size:22px;line-height:2;font-weight:700}
-.lbox>*{width:52%;margin-right:0}
-.lbox .logo{position:relative;display:flex;align-items:center;justify-content:flex-start;width:52%;font-size:34px;color:var(--p);margin-bottom:14px}
-.lbox .logo:before{content:"";width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#d1fae5,#ecfdf5);border:1px solid #a7f3d0;margin-left:12px}
-.lbox .logo i{position:absolute;right:15px;font-size:23px}
-.lbox h1{margin-bottom:0}
-.lbox #lstore{margin:3px 0 28px}
-.lbox .f{text-align:right}
-.lbox .chk{font-size:14px;color:#475569}
-.lbox .err{width:52%}
-.lbox .btn.full{margin-top:8px}
-.lbox>p:last-child{font-size:13px;margin-top:18px!important;color:#64748b}
+#login{min-height:100vh;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 12%,rgba(16,185,129,.11),transparent 32%),radial-gradient(ellipse at 90% 86%,rgba(14,116,94,.08),transparent 30%),#f3f7f6;padding:32px}
+#login:before,#login:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(4,120,87,.09);transform:rotate(32deg)}
+#login:before{width:540px;height:540px;left:-270px;top:-300px;border-radius:130px;box-shadow:0 0 0 38px rgba(4,120,87,.025),0 0 0 76px rgba(4,120,87,.02)}
+#login:after{width:350px;height:350px;right:-190px;bottom:-230px;border-radius:100px}
+.lbox{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);width:min(100%,980px);min-height:0;padding:0;background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:25px;box-shadow:0 28px 80px rgba(15,23,42,.14),0 4px 14px rgba(15,23,42,.05);text-align:right;overflow:hidden}
+.login-content{min-width:0;align-self:center;padding:clamp(34px,5vw,62px)}
+.login-heading{margin-bottom:28px}
+.login-heading .logo{display:grid;place-items:center;width:54px;height:54px;margin-bottom:24px;border:1px solid #a7f3d0;border-radius:17px;background:linear-gradient(145deg,#d1fae5,#ecfdf5);color:#047857;font-size:22px;box-shadow:0 8px 20px rgba(16,185,129,.12)}
+.login-kicker{display:block;margin-bottom:7px;color:#047857;font-size:13px;font-weight:700}
+.login-heading h1{margin:0 0 4px;font-size:29px;letter-spacing:-.04em}
+.login-heading #lstore{margin:0;color:#64748b;font-size:15px}
+.login-content .f{margin-bottom:17px;text-align:right}
+.login-content .f label{margin-bottom:7px}
+.login-input{position:relative}
+.login-input>i{position:absolute;right:15px;top:50%;z-index:1;transform:translateY(-50%);color:#94a3b8;font-size:14px;pointer-events:none}
+.login-input input{height:48px;padding-right:43px;border-color:#dbe4e9;border-radius:11px;background:#fbfcfd}
+.login-input input:focus{background:#fff}
+.login-content .chk{font-size:14px;color:#475569;margin:2px 0 17px}
+.login-content .err{width:100%;margin:0 0 14px}
+.login-submit{width:fit-content;min-width:185px;max-width:100%;min-height:46px;margin-top:2px;border-radius:11px}
+.login-security{margin:23px 0 0;color:#64748b;font-size:12px}
 .security-note{display:inline-flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:99px;padding:5px 10px;color:#475569}
 .security-note i{color:#059669}
+.login-brand{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;overflow:hidden;padding:38px;background:radial-gradient(ellipse at 15% 10%,rgba(16,185,129,.22),transparent 38%),linear-gradient(155deg,#0f172a,#123b37 66%,#064e3b);color:#f0fdf4}
+.login-brand:before,.login-brand:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.09);transform:rotate(35deg);pointer-events:none}
+.login-brand:before{width:390px;height:390px;left:-215px;top:-190px;border-radius:100px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.018)}
+.login-brand:after{width:230px;height:230px;right:-140px;bottom:-125px;border-radius:70px}
+.login-brand-top{display:flex;align-items:center;gap:12px;font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-size:15px;font-weight:700}
+.login-brand-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(167,243,208,.3);border-radius:14px;background:rgba(16,185,129,.17);color:#6ee7b7;font-size:18px}
+.login-brand-copy{max-width:370px;margin:50px 0}
+.login-brand-copy>span{display:inline-block;margin-bottom:12px;color:#6ee7b7;font-size:13px;font-weight:700}
+.login-brand-copy h2{margin:0 0 15px;color:#fff;font-size:clamp(28px,3vw,39px);line-height:1.55}
+.login-brand-copy p{max-width:340px;margin:0;color:#cbd5e1;font-size:14px;line-height:2}
+.login-brand-foot{display:flex;align-items:center;gap:9px;color:#cbd5e1;font-size:12px}
+.login-brand-foot i{color:#6ee7b7}
 .err{background:#fff1f2;color:var(--red);padding:9px 12px;border:1px solid #fecdd3;border-radius:9px;margin:10px 0;font-size:14px}
 /* layout */
 #app{display:flex;min-height:100vh}
@@ -50,14 +65,20 @@ main{padding:26px;max-width:1480px;margin:auto}
  .stmt{padding:22px 18px}
 }
 @keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+ #login{padding:20px}
+ .lbox{grid-template-columns:1fr;max-width:480px;border-radius:22px}
+ .login-brand{display:none}
+ .login-content{padding:38px 34px}
+}
 @media(max-width:560px){
  #login{padding:14px}
- .lbox{min-height:0;padding:30px 22px;border-radius:19px}
- .lbox:before,.lbox:after{display:none}
- .lbox>*{width:100%}
- .lbox .logo{width:100%}
- .lbox .err{width:100%}
- .lbox h1{font-size:22px}
+ .login-content{padding:29px 22px}
+ .login-heading{margin-bottom:24px}
+ .login-heading .logo{width:48px;height:48px;margin-bottom:19px}
+ .login-heading h1{font-size:25px}
+ .login-submit{min-width:170px}
+ .login-security{margin-top:19px}
  .evgrid{grid-template-columns:1fr}
  .bar .f{min-width:calc(50% - 8px);flex:1}
  .stmt{padding:17px 12px}
