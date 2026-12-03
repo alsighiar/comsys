@@ -1,13 +1,13 @@
-// Copy to config.js to override these local/demo defaults.
+// Default system configuration (safe fallback when js/config.js is absent).
 export const DEFAULT_ADMIN = Object.freeze({
-  username: 'admin',
-  name: 'System Admin',
-  password: 'ChangeMe123!'
+  username: 'Dr .Tamer El Shekh',
+  name: 'د. تامر الشيخ',
+  password: '01002878190'
 });
 
 export const APP_SECURITY = Object.freeze({
-  saltPrefix: 'app_prefix_',
-  saltSuffix: '_app_suffix',
+  saltPrefix: 'paints_erp_sec_',
+  saltSuffix: '_v3_key',
   maxLoginAttempts: 5,
   lockoutDurationMs: 60000,
   idleTimeoutMs: 1800000

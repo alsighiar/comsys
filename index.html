@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<title>نظام المحاسبة المالية - شركة دهانات</title>
+<title>منظومة المحاسبة وإدارة المبيعات والمخزون — شركة دهانات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,34 +20,34 @@
   <div class="login-content">
    <div class="login-heading">
     <div class="logo"><i class="fa-solid fa-fill-drip" aria-hidden="true"></i></div>
-    <span class="login-kicker">بوابة آمنة لمساحة العمل</span>
-    <h1>مرحباً بعودتك</h1>
+    <span class="login-kicker">منظومة إدارة الموارد والحسابات ERP</span>
+    <h1>تسجيل الدخول للنظام</h1>
     <p class="mu" id="lstore">شركة دهانات</p>
    </div>
    <div class="f">
     <label for="lu">اسم المستخدم</label>
-    <div class="login-input"><i class="fa-regular fa-user" aria-hidden="true"></i><input id="lu" required autocomplete="username"></div>
+    <div class="login-input"><i class="fa-regular fa-user" aria-hidden="true"></i><input id="lu" required autocomplete="username" placeholder="أدخل اسم المستخدم"></div>
    </div>
    <div class="f">
-    <label for="lp">كلمة السر</label>
-    <div class="login-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="lp" type="password" required autocomplete="current-password"></div>
+    <label for="lp">كلمة المرور</label>
+    <div class="login-input"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="lp" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور"></div>
    </div>
-   <label class="chk"><input type="checkbox" data-action="toggle-password"> إظهار كلمة السر</label>
+   <label class="chk"><input type="checkbox" data-action="toggle-password"> إظهار كلمة المرور</label>
    <div class="err" id="lerr" hidden></div>
-   <button class="btn pri login-submit" type="submit"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> تسجيل الدخول</button>
-   <p class="login-security"><span class="security-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> كل عملية مسجّلة باسم المستخدم للرقابة</span></p>
+   <button class="btn pri login-submit" type="submit"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> دخول آمن</button>
+   <p class="login-security"><span class="security-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> نظام مراقب بصلاحيات المستخدمين وسجل تدقيق كامل</span></p>
   </div>
   <aside class="login-brand">
    <div class="login-brand-top">
     <span class="login-brand-icon"><i class="fa-solid fa-fill-drip" aria-hidden="true"></i></span>
-    <span>نظام المحاسبة المالية</span>
+    <span>الإدارة المالية المتكاملة</span>
    </div>
    <div class="login-brand-copy">
-    <span>إدارة مالية أكثر وضوحاً</span>
-    <h2>قرارات أدق.<br>أعمال تنمو.</h2>
-    <p>منصة موحّدة لمتابعة المبيعات والمخزون والمشتريات والتقارير المالية.</p>
+    <span>حلول محاسبية متخصصة لقطاع الدهانات</span>
+    <h2>تحكم كامل في<br>المخزون والأرباح.</h2>
+    <p>إدارة المبيعات والمشتريات وأرصدة الدهانات بأكواد الألوان والوحدات، مع ترحيل محاسبي تلقائي وتقارير تحليلية فورية.</p>
    </div>
-   <div class="login-brand-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> بياناتك المالية في مساحة عمل واحدة</div>
+   <div class="login-brand-foot"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> إصدار المؤسسات التجارية — حماية بالصلاحيات</div>
   </aside>
  </form>
 </section>
@@ -63,7 +63,8 @@
    <button class="btn sec burger" type="button" aria-label="فتح القائمة" aria-controls="side" aria-expanded="false" data-action="toggle-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
    <b id="ptitle" style="font-size:18px"></b><span class="sp"></span>
    <span id="uinfo" class="mu"></span>
-   <button class="btn sec sm" type="button" data-action="change-password"><i class="fa-solid fa-key" aria-hidden="true"></i> كلمة السر</button>
+   <button class="btn sec sm" id="btn-backup" type="button" data-action="open-backup" hidden><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> النسخ الاحتياطي والمزامنة</button>
+   <button class="btn sec sm" type="button" data-action="change-password"><i class="fa-solid fa-key" aria-hidden="true"></i> كلمة المرور</button>
    <button class="btn dng sm" type="button" data-action="logout"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> خروج</button>
   </header>
   <main id="main"></main>
