@@ -1,0 +1,14 @@
+@media print{
+ @page{size:auto;margin:14mm}
+ body{background:#fff;color:#111}
+ .side,.topbar,.no-print,#toast,.btn{display:none!important}
+ main{padding:0;max-width:none}.card{border:0;padding:0;box-shadow:none}
+ body.pm #app{display:none!important}
+ body.pm #mbg{position:static;background:none;padding:0;display:block}
+ .modal{box-shadow:none;border:0;border-radius:0;max-width:none;padding:0}
+ .stmt{max-width:none;padding:0}
+ .stmt .sh{border-bottom:2px solid #111}
+ .st td,.t td,.t th{border-color:#bbb}
+ .t tbody tr:nth-child(even){background:#fff}
+ .bd{border:1px solid #888}
+}
